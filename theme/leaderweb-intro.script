@@ -1,0 +1,64 @@
+# Leader Web intro: play 131 frames at 25 fps, then loop frames 61-130.
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+frame_count = 131;
+for (i = 1; i <= frame_count; i++)
+  frames[i] = Image("intro-" + i + ".png");
+
+logo = Sprite(frames[1]);
+logo.SetX(Window.GetX() + Window.GetWidth() / 2 - frames[1].GetWidth() / 2);
+logo.SetY(Window.GetY() + Window.GetHeight() / 2 - frames[1].GetHeight() / 2);
+logo_bottom = Window.GetY() + Window.GetHeight() / 2 + frames[1].GetHeight() / 2;
+tick = 0;
+
+fun refresh_callback() {
+  global.tick++;
+  f = Math.Int(global.tick / 2) + 1;
+  loop_start = 61;
+  loop_len = global.frame_count - loop_start;
+  if (f > global.frame_count) {
+    k = f - loop_start;
+    f = loop_start + k - Math.Int(k / loop_len) * loop_len;
+  }
+  global.logo.SetImage(global.frames[f]);
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+# ---- Password prompt (disk encryption) and messages ----
+fun center_text(sprite, img, y) {
+  sprite.SetImage(img);
+  sprite.SetX(Window.GetX() + Window.GetWidth() / 2 - img.GetWidth() / 2);
+  sprite.SetY(y);
+  sprite.SetOpacity(1);
+}
+
+prompt_sprite = Sprite();
+bullet_sprite = Sprite();
+message_sprite = Sprite();
+
+fun display_password_callback(prompt, bullets) {
+  center_text(global.prompt_sprite, Image.Text(prompt, 0.8, 0.8, 0.8), global.logo_bottom + 40);
+  stars = "";
+  for (i = 0; i < bullets; i++) stars = stars + "*";
+  if (bullets == 0) stars = " ";
+  center_text(global.bullet_sprite, Image.Text(stars, 0.506, 0.957, 0.6), global.logo_bottom + 70);
+}
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+
+fun display_question_callback(prompt, entry) {
+  center_text(global.prompt_sprite, Image.Text(prompt, 0.8, 0.8, 0.8), global.logo_bottom + 40);
+  center_text(global.bullet_sprite, Image.Text(entry + " ", 0.506, 0.957, 0.6), global.logo_bottom + 70);
+}
+Plymouth.SetDisplayQuestionFunction(display_question_callback);
+
+fun display_normal_callback() {
+  global.prompt_sprite.SetOpacity(0);
+  global.bullet_sprite.SetOpacity(0);
+}
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
+
+fun message_callback(text) {
+  center_text(global.message_sprite, Image.Text(text, 0.6, 0.6, 0.6), Window.GetY() + Window.GetHeight() - 60);
+}
+Plymouth.SetMessageFunction(message_callback);

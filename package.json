@@ -1,0 +1,12 @@
+{
+  "name": "leaderweb-boot",
+  "version": "1.0.0",
+  "description": "Leader Web boot animation for Plymouth",
+  "private": true,
+  "scripts": {
+    "export": "node export-intro.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.49"
+  }
+}

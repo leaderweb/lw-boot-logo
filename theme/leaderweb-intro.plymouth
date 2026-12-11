@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Leader Web Intro
+Description=Leader Web boot logo animation
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/leaderweb-intro
+ScriptFile=/usr/share/plymouth/themes/leaderweb-intro/leaderweb-intro.script
