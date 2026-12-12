@@ -77,5 +77,6 @@ Install it with [HackBGRT](https://github.com/Metabolix/HackBGRT):
 2. Download the latest [HackBGRT](https://github.com/Metabolix/HackBGRT) release and extract it.
 3. Replace its `splash.bmp` with `windows/splash.bmp`.
 4. Run `setup.exe` as administrator and choose to install.
+5. To configure Secure Boot with HackBGRT, follow [this procedure](https://github.com/Metabolix/HackBGRT/blob/main/shim.md).
 
 Some motherboards (ASUS, Gigabyte, MSI, …) can flash a custom boot logo with their own tool. That needs no HackBGRT and works with Secure Boot on.
