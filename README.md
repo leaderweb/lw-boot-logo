@@ -68,3 +68,14 @@ npm run export          # 500 px wide, or: npm run export -- 700
 ```
 
 The theme takes about 2.4 MB, which adds about 2.4 MB to the boot image (initramfs). A smaller width makes it smaller.
+
+## Windows
+
+Install it with [HackBGRT](https://github.com/Metabolix/HackBGRT):
+
+1. On a BitLocker device, suspend BitLocker first, or the changed boot chain asks for the recovery key: `Suspend-BitLocker -MountPoint C: -RebootCount 2` in an admin PowerShell.
+2. Download the latest [HackBGRT](https://github.com/Metabolix/HackBGRT) release and extract it.
+3. Replace its `splash.bmp` with `windows/splash.bmp`.
+4. Run `setup.exe` as administrator and choose to install.
+
+Some motherboards (ASUS, Gigabyte, MSI, …) can flash a custom boot logo with their own tool. That needs no HackBGRT and works with Secure Boot on.
